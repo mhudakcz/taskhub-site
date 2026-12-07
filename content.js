@@ -57,7 +57,7 @@
  * ============================================================================
  */
 window.TASKHUB_SITE = {
-  updated: "2026-10-08", // ISO date shown in the footer
+  updated: "2026-12-07", // ISO date shown in the footer
   repoUrl: "https://github.com/mhudakcz/taskhub",
 
   /* ---- Numbers shown in the "V číslech" band ------------------------------ */
@@ -124,6 +124,26 @@ window.TASKHUB_SITE = {
   // kind: "feature" (Novinka) | "improvement" (Vylepšení) | "fix" (Oprava)
   //       | "design" (Design) | "setup" (Základ)
   news: [
+    {
+      id: "posun-ve-sloupci",
+      date: "2026-12-07",
+      kind: "improvement",
+      milestone: "M6",
+      title: {
+        cs: "Posun tasku ve sloupci jedním klikem",
+        en: "Move a task up or down in one click",
+      },
+      items: [
+        {
+          cs: "Šipky nahoru a dolů na každé kartě – pořadí ve sloupci změníte bez přetahování, i na mobilu.",
+          en: "Up and down arrows on every card – reorder a column without dragging, on phones too.",
+        },
+        {
+          cs: "Z klávesnice Alt+↑ a Alt+↓ na vybrané kartě.",
+          en: "From the keyboard: Alt+↑ and Alt+↓ on the focused card.",
+        },
+      ],
+    },
     {
       id: "notifikace",
       date: "2026-10-09",
