@@ -1350,11 +1350,40 @@
       });
       return w;
     };
+    // A long word ("výkazy času") can push the heading onto one more line, which made the content
+    // below jump. Reserve the height of the tallest variant so the page below stays put.
+    var heading = $("hero-h");
+    var reserveHeight = function () {
+      heading.style.minHeight = "";
+      rot.style.transition = "none";
+      var keepWidth = rot.style.width;
+      var tallest = 0;
+      words.forEach(function (word) {
+        var probe = build(word);
+        probe.style.visibility = "hidden";
+        rot.style.width = probe.offsetWidth + "px";
+        tallest = Math.max(tallest, heading.offsetHeight);
+        probe.remove();
+      });
+      rot.style.width = keepWidth;
+      void rot.offsetWidth; // apply the width before the transition comes back
+      rot.style.transition = "";
+      heading.style.minHeight = tallest + "px";
+    };
     var ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
     ready.then(function () {
       rot.textContent = "";
       var cur = build(words[0]);
       rot.style.width = cur.offsetWidth + "px";
+      reserveHeight();
+      var lastWidth = window.innerWidth;
+      var resizeTimer;
+      window.addEventListener("resize", function () {
+        if (window.innerWidth === lastWidth) return; // mobile URL bar show/hide changes height only
+        lastWidth = window.innerWidth;
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(reserveHeight, 150);
+      });
       new IntersectionObserver(function (en) {
         heroVisible = en[0].isIntersecting;
       }).observe(rot);

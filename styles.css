@@ -897,7 +897,8 @@ code {
   display: inline-grid;
   vertical-align: bottom;
   white-space: nowrap;
-  transition: width 0.6s var(--spring);
+  /* no overshoot here: a springy width briefly wraps the heading onto one more line */
+  transition: width 0.6s var(--smooth);
   padding-bottom: 0.08em; /* room for descenders */
 }
 .rot .w {
