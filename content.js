@@ -57,18 +57,18 @@
  * ============================================================================
  */
 window.TASKHUB_SITE = {
-  updated: "2026-12-07", // ISO date shown in the footer
+  updated: "2026-12-27", // ISO date shown in the footer
   repoUrl: "https://github.com/mhudakcz/taskhub",
 
   /* ---- Numbers shown in the "V číslech" band ------------------------------ */
   // Update after each milestone (pnpm test / pnpm db:test / pnpm test:e2e).
   stats: [
     {
-      value: 176,
+      value: 202,
       label: { cs: "RLS testů hlídá, kdo co smí vidět", en: "RLS tests guard who can see what" },
     },
-    { value: 115, label: { cs: "unit testů", en: "unit tests" } },
-    { value: 33, label: { cs: "E2E testů v prohlížeči", en: "end-to-end browser tests" } },
+    { value: 123, label: { cs: "unit testů", en: "unit tests" } },
+    { value: 36, label: { cs: "E2E testů v prohlížeči", en: "end-to-end browser tests" } },
   ],
 
   /* ---- Ticker under the hero (two rows; icon names are in app.js ICONS) -- */
@@ -124,6 +124,94 @@ window.TASKHUB_SITE = {
   // kind: "feature" (Novinka) | "improvement" (Vylepšení) | "fix" (Oprava)
   //       | "design" (Design) | "setup" (Základ)
   news: [
+    {
+      id: "tickety",
+      date: "2026-12-27",
+      kind: "feature",
+      milestone: "M11",
+      title: {
+        cs: "Tickety: požadavky klientů bez zakládání tasků",
+        en: "Tickets: client requests without creating tasks",
+      },
+      items: [
+        {
+          cs: "Každý projekt může mít portál, přes který klienti posílají chyby, drobné změny a dotazy. Účet v Taskhubu nepotřebují.",
+          en: "Each project can have a portal where clients send bugs, small changes and questions. They don't need a Taskhub account.",
+        },
+        {
+          cs: "Posílat můžou jen pozvaní (konkrétní e-maily nebo celá firemní doména, s potvrzením e-mailu), nebo kdokoli s odkazem.",
+          en: "Only invited people can send (specific e-mails or a whole company domain, with e-mail confirmation), or anyone with the link.",
+        },
+        {
+          cs: "Klient sleduje svůj ticket přes osobní odkaz z e-mailu a může odpovídat.",
+          en: "Clients follow their ticket through a personal link from the e-mail and can reply.",
+        },
+        {
+          cs: "Tým má frontu ticketů s filtry, odpovídá e-mailem, píše interní poznámky a nastavuje stav i řešitele.",
+          en: "The team gets a ticket queue with filters, replies by e-mail, writes internal notes and sets status and assignee.",
+        },
+        {
+          cs: "Složitější požadavek převedete jedním klikem na task, konverzace s klientem zůstává v ticketu.",
+          en: "Turn a harder request into a task in one click; the conversation with the client stays in the ticket.",
+        },
+      ],
+    },
+    {
+      id: "rychlost-na-mobilu",
+      date: "2026-12-27",
+      kind: "improvement",
+      milestone: "M8",
+      title: {
+        cs: "Rychlejší na mobilu a slabších počítačích",
+        en: "Faster on phones and slower computers",
+      },
+      items: [
+        {
+          cs: "Board stahuje skoro o polovinu méně kódu a přetahování karet je plynulejší.",
+          en: "The Board downloads almost half as much code and dragging cards is smoother.",
+        },
+        {
+          cs: "Na telefonech a slabších strojích se nic nepřekresluje neustále – šetří to baterii i procesor, vzhled zůstává.",
+          en: "On phones and weaker machines nothing repaints all the time, which saves battery and CPU while the look stays the same.",
+        },
+        {
+          cs: "Záložky projektu na mobilu jdou posouvat, ve spodní liště jsou nově Tickety.",
+          en: "Project tabs scroll sideways on mobile, and the bottom bar now has Tickets.",
+        },
+      ],
+    },
+    {
+      id: "api-mcp",
+      date: "2026-12-11",
+      kind: "feature",
+      milestone: "M10",
+      title: {
+        cs: "API a MCP: Taskhub ovládne i váš AI asistent",
+        en: "API and MCP: let your AI assistant run Taskhub",
+      },
+      items: [
+        {
+          cs: "Claude, ChatGPT nebo Cursor se připojí přes MCP: řekne, co máte dnes na práci, založí a posune task, napíše komentář, zapíše čas, pustí timer a pracuje s wiki.",
+          en: "Claude, ChatGPT or Cursor connect over MCP: they tell you what's on today, create and move tasks, comment, log time, run the timer and work with the wiki.",
+        },
+        {
+          cs: "REST API se stejnými možnostmi a popisem OpenAPI pro vlastní integrace.",
+          en: "A REST API with the same features and an OpenAPI description for your own integrations.",
+        },
+        {
+          cs: "Osobní tokeny v profilu: jen čtení nebo i zápis, platnost, poslední použití a zrušení jedním klikem.",
+          en: "Personal tokens in your profile: read-only or read-write, expiry, last use and one-click revoke.",
+        },
+        {
+          cs: "Token vidí jen to, co vy. Klientům se API povoluje zvlášť a nikdy neuvidí nic interního.",
+          en: "A token sees only what you see. Clients get the API only when you switch it on, and never see anything internal.",
+        },
+        {
+          cs: "Limity požadavků chrání aplikaci před zahlcením i zneužitím.",
+          en: "Rate limits protect the app from overload and abuse.",
+        },
+      ],
+    },
     {
       id: "posun-ve-sloupci",
       date: "2026-12-07",
@@ -579,11 +667,20 @@ window.TASKHUB_SITE = {
     },
     {
       id: "M10",
-      status: "planned",
+      status: "in-progress",
       title: { cs: "API a integrace", en: "API & integrations" },
       text: {
-        cs: "Veřejné API s tokeny, webhooky, MCP server pro AI asistenty a napojení na Fakturoid.",
-        en: "A public API with tokens, webhooks, an MCP server for AI assistants and a Fakturoid integration.",
+        cs: "Hotovo: REST API s osobními tokeny a limity, MCP server pro AI asistenty. Dál: OAuth pro konektory, webhooky a napojení na Fakturoid.",
+        en: "Done: a REST API with personal tokens and rate limits, an MCP server for AI assistants. Next: OAuth for connectors, webhooks and a Fakturoid integration.",
+      },
+    },
+    {
+      id: "M11",
+      status: "done",
+      title: { cs: "Tickety", en: "Tickets" },
+      text: {
+        cs: "Portál pro požadavky klientů bez účtu (pozvaní, firemní doména nebo kdokoli s odkazem), fronta ticketů pro tým, odpovědi e-mailem, interní poznámky a převod na task.",
+        en: "A portal for client requests without an account (invited people, a company domain or anyone with the link), a ticket queue for the team, e-mail replies, internal notes and turning a ticket into a task.",
       },
     },
   ],
@@ -760,6 +857,29 @@ window.TASKHUB_SITE = {
         { cs: "Veřejné API s tokeny a webhooky", en: "A public API with tokens and webhooks" },
         { cs: "MCP server pro AI asistenty", en: "An MCP server for AI assistants" },
         { cs: "Napojení na Fakturoid", en: "Fakturoid integration" },
+      ],
+    },
+    {
+      icon: "inbox",
+      title: { cs: "Tickety od klientů", en: "Client tickets" },
+      milestones: ["M11"],
+      items: [
+        {
+          cs: "Portál bez účtu: pozvaní, firemní doména nebo kdokoli s odkazem",
+          en: "A portal without accounts: invited people, a company domain or anyone with the link",
+        },
+        {
+          cs: "Fronta ticketů s filtry a odznakem v menu",
+          en: "A ticket queue with filters and a badge in the menu",
+        },
+        {
+          cs: "Odpovědi e-mailem a interní poznámky",
+          en: "E-mail replies and internal notes",
+        },
+        {
+          cs: "Převod ticketu na task jedním klikem",
+          en: "Turn a ticket into a task in one click",
+        },
       ],
     },
     {
@@ -961,6 +1081,20 @@ window.TASKHUB_SITE = {
       caption: {
         cs: "Zvoneček: zmínky, komentáře a přidělení na jednom místě",
         en: "The bell: mentions, comments and assignments in one place",
+      },
+    },
+    {
+      file: "tickets.png",
+      caption: {
+        cs: "Ticket od klienta: odpověď e-mailem, interní poznámka, převod na task",
+        en: "A client ticket: e-mail reply, internal note, turn into a task",
+      },
+    },
+    {
+      file: "ticket-portal.png",
+      caption: {
+        cs: "Portál pro klienty: požadavek pošlou bez účtu",
+        en: "The client portal: requests without an account",
       },
     },
     {
